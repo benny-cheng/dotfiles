@@ -40,7 +40,6 @@ brew "zoxide"               # 智慧目錄跳轉
 # ============================================================
 brew "tealdeer"             # tldr 加強版（快取、自動更新）
 brew "glow"                 # 終端內顯示 Markdown
-brew "cheat"                # 可自訂 CLI cheat sheet
 
 # ============================================================
 # 👀 Monitoring / Misc Utilities
@@ -57,7 +56,6 @@ brew "watch"                # 重複執行命令觀察輸出
 brew "oven-sh/bun/bun"     # bun 工具包管理
 brew "fnm"                 # Node.js 版本管理
 brew "go"                  # Golang
-brew "pyenv"               # Python 版本管理
 brew "pipx"                # 安裝/隔離 Python CLI 工具
 brew "uv"                  # Python 套件管理（pip 替代方案）
 # brew "asdf"

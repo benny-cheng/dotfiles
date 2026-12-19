@@ -223,9 +223,6 @@ export PATH="$HOME/.local/bin:$PATH"
 export GOPATH=$HOME/go
 export PATH=$GOPATH/bin:$PATH
 
-# Pyenv Path
-export PYENV_ROOT="$HOME/.pyenv"
-
 # Cargo Path
 export CARGO_HOME=$HOME/.cargo
 export PATH="$CARGO_HOME/bin:$PATH"
@@ -251,13 +248,6 @@ fi
 if command -v zoxide >/dev/null 2>&1; then
   eval "$(zoxide init zsh)"
 fi
-
-# >>>> pyenv(python version manager) (start)
-if [ -x "$HOMEBREW_PREFIX/bin/pyenv" ]; then
-  [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
-  eval "$(pyenv init - zsh)"
-fi
-# >>>> pyenv(python version manager) (end)
 
 # ── fzf ──────────────────────────────────────────────────────
 if type fd &>/dev/null; then

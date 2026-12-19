@@ -15,7 +15,6 @@ cask "vagrant"
 
 # Terminals
 cask "ghostty"
-cask "iterm2"
 
 # AI tools
 cask "chatgpt"

@@ -42,7 +42,7 @@ zsh 依 shell 類型依序載入(系統檔 → 使用者檔交錯):
 5. `source $ZSH/oh-my-zsh.sh`(**compinit 在這裡面執行**)
 6. bashcompinit(給 `complete -C` 型補全用,如 aws)
 7. keybindings、使用者工具鏈 PATH prepend(Go / cargo / .local/bin)
-8. prompt(oh-my-posh)與 runtime hook(fnm、zoxide、pyenv、fzf、thefuck)——需要 compinit 已完成的 eval 都放這區
+8. prompt(oh-my-posh)與 runtime hook(fnm、zoxide、fzf、thefuck)——需要 compinit 已完成的 eval 都放這區
 9. 各工具補全(aws / gcp / terraform)
 10. 最後 source `.aliases.zsh`(壓在最後,確保覆蓋 plugin 提供的 alias)
 
