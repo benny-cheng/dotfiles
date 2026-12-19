@@ -27,7 +27,7 @@ diff 永遠都在，所以提交訊息**重述 diff 等於零資訊量**。半�
 ## Skill Boundaries
 
 - 分支策略、merge/rebase、worktree、release tag → 改用 `git-workflow`
-- PR 標題與描述、開 PR → 改用 `create-pull-request`
+- PR 標題與描述、開 PR → 改用 `pull-request`
 - 本 SKILL 管 **提交訊息這個產物的全部**：標題格式、正文內容，以及從髒工作區走到提交的流程。標題與正文是同一則訊息的兩半，寫的時候永遠同時需要
 
 ## 流程

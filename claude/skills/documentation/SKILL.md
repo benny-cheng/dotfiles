@@ -30,7 +30,7 @@ description: >
 - 功能規格與實作計畫 → 改用 `writing-a-spec` / `writing-a-plan`
 - 對**某段程式碼**做口頭講解、幫人理解 → 改用 `explain-code`（那是即時解釋，不是留下來的文件）
 - API 的**設計**（資源怎麼切、版本策略）→ 改用 `api-and-interface-design`；本 SKILL 只管把設計好的東西寫清楚
-- 提交訊息與 PR 描述 → 改用 `commit-message` / `create-pull-request`
+- 提交訊息與 PR 描述 → 改用 `commit-message` / `pull-request`
 - 本 SKILL 管 **會被留下來、之後會被別人讀的說明文字**，從一行註解到一整份上手指南
 
 ## 前置確認（Ask User）

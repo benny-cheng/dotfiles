@@ -1,13 +1,13 @@
 ---
 name: git-workflow
-description: Git workflow discipline — branching strategy selection, atomic commit cadence, save-point patterns, merge vs rebase decisions, conflict resolution, git worktrees for parallel work, and release tagging. Use whenever starting a new branch, deciding when/how to commit, integrating long-lived branches, picking between merge or rebase, resolving merge conflicts, setting up parallel agent workspaces, cutting a release, or when commits are accumulating without discipline. Does NOT cover commit message formatting or the commit flow itself (use commit-message) or PR descriptions and opening PRs (use create-pull-request).
+description: Git workflow discipline — branching strategy selection, atomic commit cadence, save-point patterns, merge vs rebase decisions, conflict resolution, git worktrees for parallel work, and release tagging. Use whenever starting a new branch, deciding when/how to commit, integrating long-lived branches, picking between merge or rebase, resolving merge conflicts, setting up parallel agent workspaces, cutting a release, or when commits are accumulating without discipline. Does NOT cover commit message formatting or the commit flow itself (use commit-message) or PR descriptions, opening PRs and updating open PRs (use pull-request).
 ---
 
 # Git Workflow
 
 Git is the safety net. Commits are save points, branches are sandboxes, history is documentation. When AI agents generate code quickly, disciplined version control is what keeps the work reviewable, revertable, and integrable.
 
-This skill covers the **workflow and strategy** layer of git. For writing and formatting commit messages, and for the stage-and-commit flow itself, defer to `commit-message`. For PR titles/descriptions and opening a PR, defer to `create-pull-request`.
+This skill covers the **workflow and strategy** layer of git. For writing and formatting commit messages, and for the stage-and-commit flow itself, defer to `commit-message`. For PR titles/descriptions and opening a PR, defer to `pull-request`.
 
 ## When to Use
 
@@ -241,9 +241,9 @@ Before opening a PR:
 - [ ] Branch rebased onto latest main (if local) or merged with main (if shared)
 - [ ] Branch size under ~300 lines if possible, ~1000 hard cap
 - [ ] CI green locally
-- [ ] PR body follows `create-pull-request`
+- [ ] PR body follows `pull-request`
 
 ## Related Skills
 
 - `commit-message` — Commit message format (type, scope, body) and the stage-and-commit flow
-- `create-pull-request` — PR title/body conventions and opening a PR
+- `pull-request` — PR title/body conventions, opening a PR and updating an open one
