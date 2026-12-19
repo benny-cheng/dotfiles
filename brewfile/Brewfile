@@ -116,10 +116,9 @@ brew "ansible"             # 自動化佈署
 ## 🧱 HashiCorp stack
 tap "hashicorp/tap"
 brew "hashicorp/tap/terraform"        
-brew "hashicorp/tap/hashicorp-vagrant"
 
 tap "terraform-linters/tap"
-brew "terraform-linters/tap/tflint"   
+cask "terraform-linters/tap/tflint"
 
 ## 🌩️ Pulumi / Serverless
 brew "pulumi/tap/pulumi"   # 程式化 IaC（TypeScript / Python）

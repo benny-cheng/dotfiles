@@ -22,11 +22,13 @@ cask "chatgpt"
 cask "claude"
 cask "claude-code@latest"
 cask "openusage"
+cask "orca"
 
 # Productivity / Storage
 cask "google-drive"
 cask "jordanbaird-ice"
 cask "obsidian"
+cask "raycast"
 
 # Media
 cask "spotify"
