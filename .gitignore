@@ -55,6 +55,7 @@ claude/daemon.status.json
 claude/jobs/
 claude/security/
 claude/remote/
+claude/rm-guard/
 claude/skills/.trash/
 claude/skills/synced/
 claude/.ponytail-active
