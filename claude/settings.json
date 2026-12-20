@@ -31,6 +31,7 @@
     "claude-code-setup@claude-plugins-official": true,
     "code-simplifier@claude-plugins-official": false,
     "code-review@claude-plugins-official": true,
+    "commit-commands@claude-plugins-official": true,
     "explanatory-output-style@claude-plugins-official": true,
     "feature-dev@claude-plugins-official": true,
     "session-report@claude-plugins-official": true,
@@ -49,10 +50,8 @@
     "modern-go-guidelines@goland-claude-marketplace": true,
     "superpowers@superpowers-marketplace": false,
     "planning-with-files@planning-with-files": false,
-    "ponytail@ponytail": false,
     "understand-anything@understand-anything": false,
-    "last30days@last30days-skill": true,
-    "commit-commands@claude-plugins-official": true
+    "last30days@last30days-skill": true
   },
   "extraKnownMarketplaces": {
     "anthropic-agent-skills": {
@@ -149,13 +148,6 @@
       "source": {
         "source": "github",
         "repo": "jarrodwatts/claude-hud"
-      },
-      "autoUpdate": true
-    },
-    "ponytail": {
-      "source": {
-        "source": "github",
-        "repo": "DietrichGebert/ponytail"
       },
       "autoUpdate": true
     },
