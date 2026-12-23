@@ -116,7 +116,7 @@ Produce the plan in this shape so it's scannable and hands off cleanly to implem
 ## Hand-off
 
 Once the plan is set, switch to the relevant language/framework testing skill or rules
-for the actual implementation (e.g. `golang-testing`, the `ecc/*-testing` skills, or
+for the actual implementation (e.g. `rules/<lang>/testing.md` or
 `test-driven-development`). A good test *plan* states intent — *why* each case matters —
 so the implementer writes tests that fail when the behavior regresses, not just tests
 that pass today.

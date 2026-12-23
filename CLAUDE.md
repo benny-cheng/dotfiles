@@ -54,7 +54,7 @@ The `claude/` directory mirrors `~/.claude/` and contains:
 | `CLAUDE.enhance-andrej-karpathy.md` | Karpathy 12-rule task template |
 | `rules/*.md` | Topic-specific rules (see Rules Files below) |
 | `agents/*.md` | Custom subagent definitions (code-reviewer, backend-architect, database-architect, etc.) |
-| `commands/*.md` | Custom slash commands (e.g. `/code-review`, `/commit-message`, `/golang-code-review`) |
+| `commands/*.md` | Custom slash commands (e.g. `/code-review`, `/code-refactor`, `/code-simplify`) |
 | `skills/` | Custom skills installed locally |
 | `references/` | Shared checklists that upstream agent-skills link to as `../../references/*.md` |
 | `mcp-configs/` | MCP server definitions |
@@ -69,7 +69,7 @@ Files under `claude/rules/` are injected into context automatically — uncondit
 
 These come from ECC (everything-claude-code). Its `common/` layer was removed because it loaded in every session and mostly repeated `claude/CLAUDE.md`; put rules for every session there instead.
 
-Rules overlap the installed skills in places (e.g. `golang/*` vs the `cc-skills-golang@samber` plugin). The tradeoff is deliberate: rules load unconditionally, skills load only when the model picks them. Prefer rules for constraints that must hold regardless, and keep new ones to imperative statements rather than code examples.
+Rules overlap the installed skills in places (e.g. `<lang>/testing.md` vs the `test-driven-development` skill). The tradeoff is deliberate: rules load unconditionally, skills load only when the model picks them. Prefer rules for constraints that must hold regardless, and keep new ones to imperative statements rather than code examples.
 
 ## Adding Skills and Commands
 

@@ -62,7 +62,7 @@ description: >
 
 同時看清楚範圍：這段程式碼被誰呼叫、哪些是公開 API、動了會波及到哪。
 
-語言專屬的重構手法另外載入：Go → `cc-skills-golang:golang-refactoring`。其他語言若有對應 skill 一併載入，沒有就只用本 SKILL。
+語言專屬的重構手法另外載入：Go → `modern-go-guidelines:use-modern-go`。其他語言若有對應 skill 一併載入，沒有就只用本 SKILL。
 
 ### 步驟二：診斷
 

@@ -89,4 +89,4 @@ govulncheck ./...
 - **Warning**: MEDIUM issues only
 - **Block**: CRITICAL or HIGH issues found
 
-For detailed Go code examples and anti-patterns, see `skill: golang-code-style`, `skill: golang-safety`, and `skill: golang-naming`.
+For detailed Go code examples and anti-patterns, see the rules in `rules/golang/`.

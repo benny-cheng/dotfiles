@@ -14,7 +14,7 @@ Read the target, identify the language, then load skills accordingly:
 
 | Language   | Skills to load                                        |
 | ---------- | ----------------------------------------------------- |
-| Go (`.go`) | `code-refactor` + `cc-skills-golang:golang-refactoring` |
+| Go (`.go`) | `code-refactor` + `modern-go-guidelines:use-modern-go` |
 | Other      | `code-refactor`                                        |
 
 The `code-refactor` skill carries the detail this checklist only names: the code-smell and
