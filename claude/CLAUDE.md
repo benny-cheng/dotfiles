@@ -182,12 +182,17 @@ If you genuinely think a convention is harmful, surface it. Don't fork silently.
 
 ### 4. Self-Improvement Loop
 
-- After ANY correction from the user: update `rules/*.md` with the pattern
+- After a correction from the user: save it to memory; if it is specific to one repo, propose adding it to that repo's rules
 - Write rules for yourself that prevent the same mistake
 - Ruthlessly iterate on these lessons until mistake rate drops
 - Review lessons at session start for relevant project
 
-### 5. Verification Before Done
+### 5. Delegation
+
+- An agent's final message is the deliverable: never end a turn with "waiting for background agents"
+- Whoever delegates collects the results and integrates them before returning
+
+### 6. Verification Before Done
 
 - Never mark a task complete without proving it works
 - Diff behavior between main and your changes when relevant
@@ -215,6 +220,7 @@ If you genuinely think a convention is harmful, surface it. Don't fork silently.
   - Run formatters/linters
   - Self-review changes
   - Ensure commit message explains "why"
+  - Use the format `<type>(<optional scope>): <description>`
 
 ### Error Handling
 
@@ -260,3 +266,5 @@ When multiple valid approaches exist, choose based on:
 - Disable tests instead of fixing them
 - Commit code that doesn't compile
 - Make assumptions - verify with existing code
+- Hardcode secrets — use environment variables or a secret manager
+- Build SQL by string concatenation — always use parameterized queries
