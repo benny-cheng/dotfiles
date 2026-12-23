@@ -50,9 +50,17 @@
     "superpowers@superpowers-marketplace": false,
     "planning-with-files@planning-with-files": false,
     "understand-anything@understand-anything": false,
-    "last30days@last30days-skill": true
+    "last30days@last30days-skill": true,
+    "benny-cheng@skills": true
   },
   "extraKnownMarketplaces": {
+    "skills": {
+      "source": {
+        "source": "github",
+        "repo": "benny-cheng/skills"
+      },
+      "autoUpdate": true
+    },
     "anthropic-agent-skills": {
       "source": {
         "source": "github",

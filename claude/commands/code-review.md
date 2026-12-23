@@ -6,7 +6,7 @@ allowed-tools: Read, Bash, Grep, Glob, Task
 
 # Code Review
 
-> Workflow adapted from affaan-m/ECC. Orchestrates the `code-reviewer` agent using the `code-review-and-quality` skill methodology.
+> Workflow adapted from affaan-m/ECC. Orchestrates the `code-reviewer` agent using the `benny-cheng:code-review-and-quality` skill methodology.
 
 **Input**: $ARGUMENTS
 
@@ -23,10 +23,10 @@ Otherwise → **Local Review Mode**.
 
 This command MUST use:
 
-- **Skill** `code-review-and-quality` — provides the five-axis methodology (correctness, readability, architecture, security, performance), severity prefixes, change sizing, and review checklist. Load it before Phase 3.
-- **Skill** `security-and-hardening` — deepens the Security axis of every review with OWASP Top 10, threat modeling, and secure-by-default patterns. Loaded in Phase 2.
-- **Skill** `code-simplification` — deepens the Readability & Simplicity axis with concrete simplification techniques (dead code, nested logic, naming, abstraction reduction). Loaded in Phase 2.
-- **Skill** `performance-optimization` — deepens the Performance axis with profiling-driven analysis (N+1, unbounded loops, memory pressure, blocking I/O, Core Web Vitals). Loaded in Phase 2.
+- **Skill** `benny-cheng:code-review-and-quality` — provides the five-axis methodology (correctness, readability, architecture, security, performance), severity prefixes, change sizing, and review checklist. Load it before Phase 3.
+- **Skill** `benny-cheng:security-and-hardening` — deepens the Security axis of every review with OWASP Top 10, threat modeling, and secure-by-default patterns. Loaded in Phase 2.
+- **Skill** `benny-cheng:code-simplification` — deepens the Readability & Simplicity axis with concrete simplification techniques (dead code, nested logic, naming, abstraction reduction). Loaded in Phase 2.
+- **Skill** `benny-cheng:performance-optimization` — deepens the Performance axis with profiling-driven analysis (N+1, unbounded loops, memory pressure, blocking I/O, Core Web Vitals). Loaded in Phase 2.
 - **Agent** `code-reviewer` — executor with confidence-based filtering, Pre-Report Gate (line + failure scenario + verified context for HIGH/CRITICAL), and a curated false-positive skip list. Dispatch via the Task tool for Phase 3.
 
 The command itself does not duplicate the checklist — it orchestrates context gathering, delegates the review, then handles validation and publishing.
@@ -51,10 +51,10 @@ If no changes: stop with "Nothing to review."
 ### Phase 2 — CONTEXT
 
 1. Read `CLAUDE.md` (repo) and any `claude/rules/*.md` to capture project conventions.
-2. Load the `code-review-and-quality` skill via the Skill tool.
-3. Load the `security-and-hardening` skill via the Skill tool — security is a first-class dimension of every review, not an opt-in.
-4. Load the `code-simplification` skill via the Skill tool — readability and simplicity are checked against concrete simplification techniques, not vibes.
-5. Load the `performance-optimization` skill via the Skill tool — Performance axis uses its profiling patterns and bottleneck checklist.
+2. Load the `benny-cheng:code-review-and-quality` skill via the Skill tool.
+3. Load the `benny-cheng:security-and-hardening` skill via the Skill tool — security is a first-class dimension of every review, not an opt-in.
+4. Load the `benny-cheng:code-simplification` skill via the Skill tool — readability and simplicity are checked against concrete simplification techniques, not vibes.
+5. Load the `benny-cheng:performance-optimization` skill via the Skill tool — Performance axis uses its profiling patterns and bottleneck checklist.
 
 ### Phase 3 — DELEGATE
 
@@ -62,7 +62,7 @@ Dispatch the `code-reviewer` agent via Task tool with:
 
 - The full diff (or file paths if the diff is large)
 - A pointer to the project rules surfaced in Phase 2
-- Explicit instructions: apply the five-axis review with **(a)** `security-and-hardening` driving the Security axis, **(b)** `code-simplification` techniques informing the Readability axis, **(c)** `performance-optimization` patterns informing the Performance axis. Use Pre-Report Gate, respect the false-positive skip list, return zero findings if the diff is clean
+- Explicit instructions: apply the five-axis review with **(a)** `benny-cheng:security-and-hardening` driving the Security axis, **(b)** `benny-cheng:code-simplification` techniques informing the Readability axis, **(c)** `benny-cheng:performance-optimization` patterns informing the Performance axis. Use Pre-Report Gate, respect the false-positive skip list, return zero findings if the diff is clean
 
 The agent returns the structured findings table. Do not re-review on top of it.
 
@@ -110,10 +110,10 @@ If PR not found, stop. Store metadata for later phases.
 2. Check `.claude/plans/`, `.claude/reviews/`, `tasks/todo.md` for related context.
 3. Parse PR description for goals, linked issues, test plans.
 4. Categorize changed files: source / test / config / docs.
-5. Load the `code-review-and-quality` skill via the Skill tool.
-6. Load the `security-and-hardening` skill via the Skill tool — security is a first-class dimension of every review.
-7. Load the `code-simplification` skill via the Skill tool — Readability axis uses its concrete techniques, not vibes.
-8. Load the `performance-optimization` skill via the Skill tool — Performance axis uses its profiling patterns and bottleneck checklist.
+5. Load the `benny-cheng:code-review-and-quality` skill via the Skill tool.
+6. Load the `benny-cheng:security-and-hardening` skill via the Skill tool — security is a first-class dimension of every review.
+7. Load the `benny-cheng:code-simplification` skill via the Skill tool — Readability axis uses its concrete techniques, not vibes.
+8. Load the `benny-cheng:performance-optimization` skill via the Skill tool — Performance axis uses its profiling patterns and bottleneck checklist.
 
 ### Phase 3 — DELEGATE
 
@@ -238,7 +238,7 @@ Next steps:
 | Any HIGH, or validation failures | **REQUEST CHANGES** |
 | Any CRITICAL | **BLOCK** |
 
-Severity definitions and prefixes (`Critical:`, `Nit:`, `Optional:`, `FYI`) come from the `code-review-and-quality` skill — do not redefine them here.
+Severity definitions and prefixes (`Critical:`, `Nit:`, `Optional:`, `FYI`) come from the `benny-cheng:code-review-and-quality` skill — do not redefine them here.
 
 ---
 
@@ -254,4 +254,4 @@ Severity definitions and prefixes (`Critical:`, `Nit:`, `Optional:`, `FYI`) come
 
 ## Merge Policy
 
-CRITICAL or HIGH issues block merge. Never approve code containing security vulnerabilities. Refer to the `code-review-and-quality` skill for the full approval standard.
+CRITICAL or HIGH issues block merge. Never approve code containing security vulnerabilities. Refer to the `benny-cheng:code-review-and-quality` skill for the full approval standard.

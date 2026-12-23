@@ -6,7 +6,7 @@ description: Simplify code for clarity and maintainability — reduce complexity
 
 **Guiding principle: clarity over cleverness.** Prefer the obvious, boring solution a reviewer can follow in six months over the compact, clever one. Never trade readability for line count, and never change observable behavior in the name of "simpler."
 
-Invoke the code-simplification skill.
+Invoke the benny-cheng:code-simplification skill.
 
 Simplify recently changed code (or the scope named in `$ARGUMENTS`) while preserving exact behavior:
 
@@ -23,4 +23,4 @@ Simplify recently changed code (or the scope named in `$ARGUMENTS`) while preser
 5. Apply each simplification incrementally — run tests after each change
 6. Verify all tests pass, the build succeeds, and the diff is clean
 
-If tests fail after a simplification, revert that change and reconsider. Use `code-review-and-quality` to review the result.
+If tests fail after a simplification, revert that change and reconsider. Use `benny-cheng:code-review-and-quality` to review the result.

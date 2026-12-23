@@ -29,8 +29,8 @@ description: >
 
 - 決定要改之後**怎麼改** → 改用 `code-refactor`
 - 某個架構決策的理由與否決的選項 → 改用 `architecture-decision-records`（ADR 記「為什麼這樣決定」，本 SKILL 記「我們知道這裡妥協了」）
-- 只是想讓一段程式碼更好讀 → 改用 `code-simplification`
-- 依賴套件過期、有漏洞 → 改用 `security-and-hardening`；但把它登記成債仍然適用
+- 只是想讓一段程式碼更好讀 → 改用 `benny-cheng:code-simplification`
+- 依賴套件過期、有漏洞 → 改用 `benny-cheng:security-and-hardening`；但把它登記成債仍然適用
 - 本 SKILL 管 **盤點、分類、排序、以及讓清單真的被還**
 
 ## 前置確認（Ask User）

@@ -3,7 +3,7 @@ description: Run TDD workflow — write failing tests, implement, verify. For bu
 disable-model-invocation: true
 ---
 
-Invoke the test-driven-development skill.
+Invoke the mattpocock-skills:tdd skill.
 
 For new features:
 
