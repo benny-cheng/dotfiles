@@ -51,9 +51,17 @@
     "planning-with-files@planning-with-files": false,
     "understand-anything@understand-anything": false,
     "last30days@last30days-skill": true,
-    "benny-cheng@skills": true
+    "benny-cheng@skills": true,
+    "pstack@cursor-plugins": true
   },
   "extraKnownMarketplaces": {
+    "cursor-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "cursor/plugins"
+      },
+      "autoUpdate": true
+    },
     "skills": {
       "source": {
         "source": "github",
