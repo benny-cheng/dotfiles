@@ -43,7 +43,6 @@
     "codex@openai-codex": true,
     "diagram-design@diagram-design": false,
     "obsidian@obsidian-skills": true,
-    "humanizer@humanizer": true,
     "egm@egm": true,
     "mattpocock-skills@mattpocock": true,
     "modern-go-guidelines@goland-claude-marketplace": true,
@@ -170,13 +169,6 @@
       "source": {
         "source": "git",
         "url": "https://github.com/affaan-m/ECC.git"
-      },
-      "autoUpdate": true
-    },
-    "humanizer": {
-      "source": {
-        "source": "github",
-        "repo": "blader/humanizer"
       },
       "autoUpdate": true
     },
