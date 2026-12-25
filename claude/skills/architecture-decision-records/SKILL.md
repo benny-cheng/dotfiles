@@ -28,7 +28,7 @@ description: >
 - 決策**還沒做出來**、要探索開放式設計 → 改用 `system-design`（ADR 記錄的是已經收斂的結論）
 - 功能規格、PRD、實作計畫 → 改用 `writing-a-spec` / `writing-a-plan`
 - 淘汰的**執行**（遷移步驟、相容期、通知）→ 改用 `benny-cheng:deprecation-and-migration`；ADR 只記「為什麼淘汰」
-- 某個模式**怎麼實作** → 改用 `architecture-patterns` / `hexagonal-architecture`
+- 某個模式**怎麼實作** → 改用 `architecture-patterns`
 - 本 SKILL 管 **決策這件事的紀錄**：值不值得記、內容誠不誠實、編號與索引、狀態流轉
 
 ## 流程
