@@ -24,7 +24,7 @@ disable-model-invocation: true
 
 `benny-cheng/skills` 所有 skill 的房規。寫新 skill 時照著長，改既有 skill 時照著檢查。
 
-## 使用時機
+## When to Use
 
 - 要新增一個 skill，需要知道資料夾怎麼擺、SKILL.md 要有哪些章節
 - 寫完一個 skill，想知道它合不合格
@@ -41,7 +41,7 @@ disable-model-invocation: true
 本 skill 只負責兩件事：**規範**（怎麼寫）與**稽核**（寫得對不對）。兩者可以接力：先用
 `skill-creator` 迭代出內容，再用本 skill 校正結構與房規。
 
-## 參考檔案
+## References
 
 - `rules/` — `structure.md`（目錄與章節 S1–S18、章節順序、範本）、`frontmatter.md`（`description` 與觸發詞）、
   `keywords.md`（標強度）、`quality-checklist.md`（人工判斷的完整清單與稽核報告格式）
@@ -50,7 +50,7 @@ disable-model-invocation: true
   合格的最小範本，可以直接複製改
 - `scripts/audit_skill.py` — 機械檢查；改它之後跑 `scripts/test_audit_skill.py`
 
-## 流程
+## Process
 
 ### 稽核一個 skill
 
@@ -98,7 +98,7 @@ IMPORTANT: `claude plugin validate` **不會遞迴巢狀目錄**。放在 `skill
 | 1 | **確認它不該是別的東西**。只是一段常用提示詞 → 不需要 skill。只有你會手動叫 → 可能該是 command | 要不要寫的結論 | — |
 | 2 | **先寫 `description`**。寫不出清楚的觸發條件，代表這個 skill 的職責還沒想清楚 | frontmatter | — |
 | 3 | **寫 `## Skill Boundaries`**，特別是與既有 skill 的分界。這一步會逼你面對重疊 | `## Skill Boundaries` | 職責明顯重疊時要 |
-| 4 | 寫 `## 流程`（每步第一行 `產出：`，S17）與 `## 產物`（S18 的表），再寫 `## Verification`——寫不出可判是或否的項目，代表流程還沒說清楚「做完」長什麼樣 | 這三節 | — |
+| 4 | 寫 `## Process`（每步第一行 `產出：`，S17）與 `## Outputs`（S18 的表），再寫 `## Verification`——寫不出可判是或否的項目，代表流程還沒說清楚「做完」長什麼樣 | 這三節 | — |
 | 5 | 判斷需不需要子目錄；需要時建，並在 SKILL.md 裡明確指路 | 有內容的子目錄 | — |
 | 6 | 跑稽核 | 稽核輸出，沒有 MUST | — |
 
@@ -145,14 +145,14 @@ skill 會互搶觸發，而使用者無從得知模型挑了哪一個。
 | --- | --- | --- |
 | frontmatter | `name` ＋ `description`（觸發的唯一依據） | 必要 |
 | 職責卡 | 標題底下六列：職責／讀／寫／上游／下游／不做 | 建議（S16） |
-| `## 使用時機` | 什麼情況該用它，以及**方向**（避免選錯） | 必要 |
+| `## When to Use` | 什麼情況該用它，以及**方向**（避免選錯） | 必要 |
 | `## Skill Boundaries` | 什麼情況該改用別的，本 skill 不做什麼 | 必要 |
-| `## 前置確認（Ask user）` | 缺哪些輸入就不能開始，以及為什麼需要 | 有輸入需求時 |
-| `## 流程` | 可執行的步驟，不是「分析一下」這種模糊指令；每個 `### N.` 第一行是 `產出：…`（S17） | 必要 |
-| `## 產物` | `\| 檔 \| 哪一步寫 \| 格式在哪 \|` 表，與職責卡「寫」逐項相同（S18） | 有 `## 流程` 時必要 |
+| `## Prerequisites (Ask user)` | 缺哪些輸入就不能開始，以及為什麼需要 | 有輸入需求時 |
+| `## Process` | 可執行的步驟，不是「分析一下」這種模糊指令；每個 `### N.` 第一行是 `產出：…`（S17） | 必要 |
+| `## Outputs` | `\| 檔 \| 哪一步寫 \| 格式在哪 \|` 表，與職責卡「寫」逐項相同（S18） | 有 `## Process` 時必要 |
 | `## Verification` | 交回前逐項確認的 `- [ ]` 清單：做完了沒、做對了沒 | 必要 |
 
-`## 前置確認` 防的是 skill 最常見的失效方式：**用假設的輸入產出真實的結果**。模型不會停下來說「我不知道」，
+`## Prerequisites (Ask user)` 防的是 skill 最常見的失效方式：**用假設的輸入產出真實的結果**。模型不會停下來說「我不知道」，
 它會挑一個合理的猜測繼續做，錯誤就藏在一份看起來正常的成品裡。
 
 細節、範本與章節順序見 `rules/structure.md`。
@@ -182,7 +182,7 @@ skill 會互搶觸發，而使用者無從得知模型挑了哪一個。
 **強度必須稀有才有意義。** 一份 skill 通常只有一兩條真正的 `MUST` 與 `NEVER`，其餘都是 `SHOULD`；整份
 都是 `MUST` 時模型分不出哪條真的不能違反，等同全部沒標。分級判準、寫法與常見錯誤見 `rules/keywords.md`。
 
-## 產物
+## Outputs
 
 | 檔 | 哪一步寫 | 格式在哪 |
 | --- | --- | --- |

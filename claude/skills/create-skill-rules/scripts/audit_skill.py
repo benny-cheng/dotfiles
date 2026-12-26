@@ -27,7 +27,7 @@ import sys
 from pathlib import Path
 
 ALLOWED_SUBDIRS = {"rules", "references", "examples", "scripts"}
-REQUIRED_SECTIONS = ("## 使用時機", "## Skill Boundaries")
+REQUIRED_SECTIONS = ("## When to Use", "## Skill Boundaries")
 NAME_PATTERN = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 CARD_ROWS = ("職責", "讀", "寫", "上游", "下游", "不做")
 BODY_LINE_LIMIT = 500
@@ -139,7 +139,7 @@ def audit(skill_dir: Path) -> list[Finding]:
 
     for section in REQUIRED_SECTIONS:
         if section not in body:
-            rule = "S6" if "使用時機" in section else "S7"
+            rule = "S6" if "When to Use" in section else "S7"
             add(rule, MUST, f"缺少「{section}」章節")
 
     # S15: 標題底下（到下一個 `## ` 為止）至少要有一個 `- [ ]`，只有標題不算清單
@@ -155,7 +155,7 @@ def audit(skill_dir: Path) -> list[Finding]:
     if missing:
         add("S16", SHOULD, f"標題底下的職責卡缺少：{'、'.join(missing)}")
 
-    flow = section_body(body, "流程")
+    flow = section_body(body, "Process")
     if flow is not None:
         # S17: 編號步驟（`### N.`）的第一行是「產出：」；沒編號的小節（續跑、不越界）不算步驟
         for title, rest in re.findall(r"^### ((?:Step )?\d+\b.*)\n((?:.*\n?)*?)(?=^### |\Z)", flow, re.M):
@@ -166,10 +166,10 @@ def audit(skill_dir: Path) -> list[Finding]:
         # S18: 產物表第一欄的檔，與職責卡「寫」裡的檔，是同一份清單
         card_write = re.search(r"^\|\s*\*\*寫\*\*\s*\|(.*)\|\s*$", preamble, re.M)
         written = paths(card_write.group(1)) if card_write else set()
-        products = section_body(body, "產物") or ""
+        products = section_body(body, "Outputs") or ""
         table = re.search(r"^\|\s*檔\s*\|\s*哪一步寫\s*\|\s*格式在哪\s*\|.*\n((?:\|.*\n?)*)", products, re.M)
         if not table:
-            add("S18", SHOULD, "「## 產物」沒有「| 檔 | 哪一步寫 | 格式在哪 |」表")
+            add("S18", SHOULD, "「## Outputs」沒有「| 檔 | 哪一步寫 | 格式在哪 |」表")
         else:
             rows = {p for ln in table.group(1).splitlines() for p in paths(ln.split("|")[1])}
             if rows - written:

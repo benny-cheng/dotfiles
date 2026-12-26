@@ -37,7 +37,7 @@ description: >
 
 ```markdown
 # ✗
-## 流程
+## Process
 - 分析信件
 - 回覆
 ```
@@ -46,7 +46,7 @@ description: >
 
 ```markdown
 # ✓
-## 流程
+## Process
 1. 讀取來信全文
 2. 識別寄信人名稱、主旨、核心訴求
 3. 判斷情緒傾向（正面／中性／負面／緊急）
