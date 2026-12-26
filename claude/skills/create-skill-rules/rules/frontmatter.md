@@ -80,7 +80,7 @@ description: >
 | `disable-model-invocation: true` | 模型不會自動觸發，只能由使用者明確叫用 | **`benny-cheng` plugin 的 skill 都設**（見下） |
 | `tools` | 限制該 skill 可用的工具 | 需要收斂權限時，罕用 |
 
-**`benny-cheng` plugin 的 skill 一律設 `disable-model-invocation: true`，`skill-rules` 本身也設。**
+**`benny-cheng` plugin 的 skill 一律設 `disable-model-invocation: true`，`create-skill-rules` 本身也設。**
 一般的建議是只在有副作用的操作（部署、送出、刪除）才設；這裡全設，是因為 `plan`、`spec`
 這類名字很通用，會跟其他 plugin 的 skill 搶觸發權，而模型挑了哪個你不會知道。
 代價：每一步都要使用者手打 `/<skill>`，description 的觸發詞只剩 `/` 選單裡的說明作用；

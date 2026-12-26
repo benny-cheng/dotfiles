@@ -1,5 +1,5 @@
 ---
-name: skill-rules
+name: create-skill-rules
 description: >
   benny-cheng/skills 撰寫與稽核 SKILL 的規範：資料夾結構、frontmatter 寫法、觸發詞設計、
   Skill Boundaries、品質清單，並可對現成 skill 做逐項稽核。
