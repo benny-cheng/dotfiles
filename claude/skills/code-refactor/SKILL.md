@@ -32,7 +32,7 @@ description: >
 - 效能問題 → 改用 `benny-cheng:performance-optimization`。效能優化與重構要**分成不同提交**，理由見開頭
 - 開分支、提交節奏、merge/rebase → 改用 `git-workflow`
 - 上線策略、feature flag、rollback → 改用 `benny-cheng:shipping-and-launch`
-- 系統層級的架構取捨（要不要拆微服務、換資料庫）→ 改用 `system-design`；決定了要留紀錄 → `architecture-decision-records`
+- 系統層級的架構取捨（要不要拆微服務、換資料庫）→ 改用 `system-design`；決定了要留紀錄 → `benny-cheng:architecture-decision-records`
 - 本 SKILL 管 **一段既有程式碼在不改行為下的結構改善**：診斷、計畫、執行、驗證
 
 ## Prerequisites (Ask user)
