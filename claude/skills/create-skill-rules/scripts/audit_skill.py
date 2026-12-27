@@ -29,7 +29,6 @@ from pathlib import Path
 ALLOWED_SUBDIRS = {"rules", "references", "examples", "scripts"}
 REQUIRED_SECTIONS = ("## When to Use", "## Skill Boundaries")
 NAME_PATTERN = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
-CARD_ROWS = ("職責", "讀", "寫", "上游", "下游", "不做")
 BODY_LINE_LIMIT = 500
 
 MUST, SHOULD = "MUST", "SHOULD"
@@ -87,15 +86,6 @@ def section_body(body: str, title: str) -> str | None:
     return m.group(1) if m else None
 
 
-def paths(cell: str) -> set[str]:
-    """反引號裡像檔案的東西（有 `/` 或副檔名、沒有空白）；`@wip`、`#### 缺口`、以 `/` 結尾的目錄不算。"""
-    spans = re.findall(r"`([^`]+)`", cell)
-    return {
-        t for t in spans
-        if not re.search(r"\s", t) and not t.endswith("/") and ("/" in t or re.search(r"\.[A-Za-z]+$", t))
-    }
-
-
 def audit(skill_dir: Path) -> list[Finding]:
     findings: list[Finding] = []
     add = lambda r, lv, m: findings.append(Finding(r, lv, m))  # noqa: E731
@@ -149,33 +139,23 @@ def audit(skill_dir: Path) -> list[Finding]:
     elif not re.search(r"^\s*- \[ \] ", verification.group(1), re.M):
         add("S15", MUST, "「## Verification」底下沒有任何 `- [ ]` 項目")
 
-    # S16: 職責卡在標題底下、第一個 `## ` 之前，六列都要有
-    preamble = re.split(r"^## ", body, maxsplit=1, flags=re.M)[0]
-    missing = [row for row in CARD_ROWS if not re.search(rf"^\|\s*\*\*{row}\*\*\s*\|", preamble, re.M)]
-    if missing:
-        add("S16", SHOULD, f"標題底下的職責卡缺少：{'、'.join(missing)}")
+    # S19: 標題底下第一個 `## ` 是 Goal，且底下有字
+    first = re.search(r"^## (.+?)[ \t]*\n(.*?)(?=^## |\Z)", body, re.M | re.S)
+    if not first or first.group(1) != "Goal" or not first.group(2).strip():
+        add("S19", SHOULD, "標題底下第一節不是有內容的「## Goal」")
 
     flow = section_body(body, "Process")
     if flow is not None:
-        # S17: 編號步驟（`### N.`）的第一行是「產出：」；沒編號的小節（續跑、不越界）不算步驟
+        # S17: 編號步驟（`### Step N.`，舊寫法 `### N.`）的第一行是「產出：」；沒編號的小節（續跑、不越界）不算步驟
         for title, rest in re.findall(r"^### ((?:Step )?\d+\b.*)\n((?:.*\n?)*?)(?=^### |\Z)", flow, re.M):
             first = next((ln for ln in rest.splitlines() if ln.strip()), "")
             if not first.startswith("產出："):
                 add("S17", SHOULD, f"步驟「{title.strip()}」第一行不是「產出：…」")
 
-        # S18: 產物表第一欄的檔，與職責卡「寫」裡的檔，是同一份清單
-        card_write = re.search(r"^\|\s*\*\*寫\*\*\s*\|(.*)\|\s*$", preamble, re.M)
-        written = paths(card_write.group(1)) if card_write else set()
+        # S18: 有流程就要有產物表
         products = section_body(body, "Outputs") or ""
-        table = re.search(r"^\|\s*檔\s*\|\s*哪一步寫\s*\|\s*格式在哪\s*\|.*\n((?:\|.*\n?)*)", products, re.M)
-        if not table:
+        if not re.search(r"^\|\s*檔\s*\|\s*哪一步寫\s*\|\s*格式在哪\s*\|", products, re.M):
             add("S18", SHOULD, "「## Outputs」沒有「| 檔 | 哪一步寫 | 格式在哪 |」表")
-        else:
-            rows = {p for ln in table.group(1).splitlines() for p in paths(ln.split("|")[1])}
-            if rows - written:
-                add("S18", SHOULD, f"產物表有、職責卡「寫」沒有：{'、'.join(sorted(rows - written))}")
-            if written - rows:
-                add("S18", SHOULD, f"職責卡「寫」有、產物表沒有：{'、'.join(sorted(written - rows))}")
 
     body_lines = len(body.splitlines())
     if body_lines > BODY_LINE_LIMIT:
