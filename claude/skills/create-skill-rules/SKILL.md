@@ -127,6 +127,7 @@ skill 會互搶觸發，而使用者無從得知模型挑了哪一個。
 ## References
 
 - `references/runtime-facts.md` — 執行期行為的證據（巢狀目錄、命名空間）；判 S11、S12 時讀
+- `references/design-principles.md` — 信任倒金字塔、漸進式揭露；寫新 skill 前讀，稽核時判斷「這段該不該留在 SKILL.md」時讀
 - `scripts/audit_skill.py` — 機械檢查（Step 1）；改它之後跑 `scripts/test_audit_skill.py`
 
 ## Verification
