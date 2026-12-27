@@ -26,7 +26,8 @@ import re
 import sys
 from pathlib import Path
 
-ALLOWED_SUBDIRS = {"rules", "references", "examples", "scripts"}
+# templates/ 是 structure.md〈S3 為何是 SHOULD NOT〉明文認可的例外（跟隨 commit-message 的慣例）
+ALLOWED_SUBDIRS = {"rules", "references", "examples", "scripts", "templates"}
 REQUIRED_SECTIONS = ("## When to Use", "## Skill Boundaries")
 NAME_PATTERN = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 BODY_LINE_LIMIT = 500
@@ -77,7 +78,7 @@ def parse_scalar(frontmatter: str, key: str) -> str | None:
 
 def referenced_files(text: str) -> set[str]:
     """SKILL.md 及其引用鏈中提到的子目錄檔名。"""
-    return set(re.findall(r"(?:rules|references|examples|scripts)/[\w./-]+", text))
+    return set(re.findall(rf"(?:{'|'.join(sorted(ALLOWED_SUBDIRS))})/[\w./-]+", text))
 
 
 def section_body(body: str, title: str) -> str | None:
@@ -165,7 +166,7 @@ def audit(skill_dir: Path) -> list[Finding]:
         d.name for d in skill_dir.iterdir() if d.is_dir() and d.name not in ALLOWED_SUBDIRS
     }
     if unexpected:
-        add("S3", MUST, f"出現不允許的子目錄：{', '.join(sorted(unexpected))}")
+        add("S3", SHOULD, f"出現房規以外的子目錄（需要明講理由）：{', '.join(sorted(unexpected))}")
 
     # S5: 子目錄的每個 .md 都要被引用鏈提到。逐層展開，因為 SKILL.md 可能只指到
     # 某個 rules 檔，而那個檔再指到別的。

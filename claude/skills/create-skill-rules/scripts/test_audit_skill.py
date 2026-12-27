@@ -130,5 +130,26 @@ class ProductTable(unittest.TestCase):
         self.assertNotIn("S18", rules_hit_any(skill(self.FLOW, TABLE + "| `a.md` | 1 | x |\n")))
 
 
+def findings_with_subdir(name: str) -> list:
+    with tempfile.TemporaryDirectory() as tmp:
+        d = Path(tmp) / "demo"
+        (d / name).mkdir(parents=True)
+        (d / name / "x.md").write_text("x", encoding="utf-8")
+        (d / "SKILL.md").write_text(HEAD + f"\n見 `{name}/x.md`。\n", encoding="utf-8")
+        return [(f.rule, f.level) for f in audit_skill.audit(d)]
+
+
+class ExtraSubdirs(unittest.TestCase):
+    # S3 是 SHOULD NOT：擋的是隨意增生，不是擋住有正當需求的例外。
+    # structure.md 明文認可 templates/（跟隨 commit-message 的慣例）。
+
+    def test_templates_is_the_documented_exception(self):
+        self.assertNotIn("S3", {r for r, _ in findings_with_subdir("templates")})
+
+    def test_other_extra_subdir_is_a_should_not_a_must(self):
+        # 腳本若判 MUST，照規範用目錄的 skill 會被 exit 1 擋下，等於腳本比規範還嚴
+        self.assertIn(("S3", audit_skill.SHOULD), findings_with_subdir("evals"))
+
+
 if __name__ == "__main__":
     unittest.main()

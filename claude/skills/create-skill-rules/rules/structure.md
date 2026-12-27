@@ -31,7 +31,7 @@
 | --- | --- | --- | --- |
 | S1 | `MUST` | 目錄內有 `SKILL.md`（大小寫完全一致） | 不會被辨識為 skill |
 | S2 | `MUST` | 目錄名 = frontmatter 的 `name` | 引用與稽核對不上 |
-| S3 | `SHOULD NOT` | 出現 `rules/` `references/` `examples/` `scripts/` 以外的子目錄 | 結構失控，找不到東西 |
+| S3 | `SHOULD NOT` | 出現 `rules/` `references/` `examples/` `scripts/` 以外的子目錄（`templates/` 是認可的例外，見下方） | 結構失控，找不到東西 |
 | S4 | `SHOULD` | 子目錄有內容才建，不放佔位檔 | 空目錄 git 不追蹤，佔位檔是雜訊 |
 | S5 | `MUST` | 子目錄內的每個檔案被 SKILL.md 或其他被引用的檔案指到 | 孤兒檔案，永遠不會被讀 |
 
