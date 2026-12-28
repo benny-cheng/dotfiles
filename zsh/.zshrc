@@ -240,7 +240,11 @@ eval "$(oh-my-posh init zsh --config ~/oh-my-posh/.oh-my-posh.omp.json)"
 
 # fnm
 if command -v fnm >/dev/null 2>&1; then
-  [[ -d "$XDG_RUNTIME_DIR" ]] && mkdir -p "$XDG_RUNTIME_DIR/fnm_multishells"
+  if [[ -d "$XDG_RUNTIME_DIR" ]]; then
+    mkdir -p "$XDG_RUNTIME_DIR/fnm_multishells"
+  else
+    unset XDG_RUNTIME_DIR
+  fi
   eval "$(fnm env --use-on-cd)"
 fi
 
