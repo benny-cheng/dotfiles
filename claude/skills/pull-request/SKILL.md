@@ -29,7 +29,8 @@ PR 描述的讀者不是未來的維護者，是**現在就要決定按不按 ap
 
 - 分支策略、merge/rebase 的一般性決策、release tag → 改用 `git-workflow`
 - commit 訊息的標題與 WHAT/WHY/HOW 正文 → 改用 `commit-message`
-- review 別人 PR 的**程式碼**、merge PR、摘要 PR → 不屬於本 SKILL
+- review 別人 PR 的**程式碼** → 改用 `pull-request-review`
+- merge PR、摘要 PR → 不屬於本 SKILL
 - 本 SKILL 管 **PR 這個產物的全部**：標題格式、正文內容與章節觸發條件、從分支到 PR 開出來，以及開出來之後的維護
 
 ## Process

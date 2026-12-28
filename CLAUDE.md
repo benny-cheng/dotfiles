@@ -54,7 +54,6 @@ The `claude/` directory mirrors `~/.claude/` and contains:
 | `CLAUDE.enhance-andrej-karpathy.md` | Karpathy 12-rule task template |
 | `rules/*.md` | Topic-specific rules (see Rules Files below) |
 | `agents/*.md` | Custom subagent definitions (code-reviewer, backend-architect, database-architect, etc.) |
-| `commands/*.md` | Custom slash commands (`/my-code-review`) |
 | `skills/` | Skills kept in this repo; the addyosmani ones come from the `benny-cheng@skills` plugin |
 | `mcp-configs/` | MCP server definitions |
 | `plugins/` | Plugin marketplace config and installed plugins |
