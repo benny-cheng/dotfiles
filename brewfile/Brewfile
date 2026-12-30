@@ -6,6 +6,7 @@ brew "eza"                  # 現代化 ls，支援 icon、git 狀態
 brew "tree"                 # 檔案樹狀結構顯示
 brew "rsync"                # 檔案同步
 brew "rclone"               # 雲端同步 (Google Drive, S3, GCS...)
+brew "sshpass"              # 非互動式輸入 SSH 密碼
 
 # ============================================================
 # 🔍 Search / Diff / JSON tools
