@@ -12,6 +12,8 @@ cask "datagrip"
 cask "visual-studio-code"
 tap "hashicorp/tap"
 cask "hashicorp/tap/hashicorp-vagrant"
+tap "terraform-linters/tap"
+cask "terraform-linters/tap/tflint"
 
 # Terminals
 cask "ghostty"

@@ -1,152 +1,104 @@
-# ============================================================
-# 🗂️ File system / Network tools
-# ============================================================
-brew "bat"                  # 現代化 cat，支援語法高亮、git 狀態
-brew "eza"                  # 現代化 ls，支援 icon、git 狀態
-brew "tree"                 # 檔案樹狀結構顯示
-brew "rsync"                # 檔案同步
-brew "rclone"               # 雲端同步 (Google Drive, S3, GCS...)
-brew "sshpass"              # 非互動式輸入 SSH 密碼
+# Shell / 終端
+brew "chezmoi"                             # dotfiles 管理
+brew "neovim"                              # 現代化 Vim
+brew "jandedobbeleer/oh-my-posh/oh-my-posh" # shell prompt
+brew "thefuck"                             # 自動修正上一個錯誤指令
+brew "tmux"                                # 多窗格終端
+brew "tmux-mem-cpu-load"                   # tmux 狀態列顯示系統負載
+brew "zoxide"                              # 智慧目錄跳轉
+# brew "atuin"                             # 可搜尋、同步 shell history
+# brew "autojump"                          # 目錄跳轉（已有 zoxide）
+# brew "starship"                          # shell prompt（已有 oh-my-posh）
+# brew "zellij"                            # 多窗格終端（已有 tmux）
 
-# ============================================================
-# 🔍 Search / Diff / JSON tools
-# ============================================================
-brew "fzf"                  # 模糊搜尋
-brew "jq"                   # JSON 處理
-brew "yq"                   # YAML 處理
-brew "ripgrep"              # 高效全文搜尋 (比 grep 快)
-brew "ctags"                # 產生程式碼索引標籤
+# 檔案 / 搜尋 / 文字
+brew "bat"                                 # 現代化 cat，支援語法高亮、git 狀態
+brew "ctags"                               # 產生程式碼索引標籤
+brew "eza"                                 # 現代化 ls，支援 icon、git 狀態
+brew "fd"                                  # 現代化 find
+brew "fzf"                                 # 模糊搜尋
+brew "glow"                                # 終端內顯示 Markdown
+brew "jq"                                  # JSON 處理
+brew "rclone"                              # 雲端同步（Google Drive、S3、GCS...）
+brew "ripgrep"                             # 高效全文搜尋（比 grep 快）
+brew "rsync"                               # 檔案同步
+brew "tealdeer"                            # tldr 指令速查
+brew "tree"                                # 檔案樹狀結構顯示
+brew "yazi"                                # 終端檔案管理器
+brew "yq"                                  # YAML 處理
+# brew "lsd"                               # 現代化 ls（已有 eza）
 
-# ============================================================
-# 🛠️ Productivity / Shell utilities
-# ============================================================
-# brew "atuin"              # 可搜尋、同步 shell history
-# brew "lsd"                # 現代化 ls，支援 icon、git 狀態
-# brew "gping"              # 視覺化 ping
-brew "fd"                   # find 的現代化替代
-brew "yazi"                 # 終端內顯示圖片
-# brew "autojump"           # 目錄跳轉
-brew "zoxide"               # 智慧目錄跳轉
-brew "chezmoi"              # dotfiles 管理
+# 系統 / 網路
+brew "btop"                                # 系統資源監控
+brew "mole"                                # macOS 清理與最佳化
+brew "mosh"                                # 遠端終端，斷線可自動恢復
+brew "sshpass"                             # 非互動式輸入 SSH 密碼
+brew "watch"                               # 重複執行命令觀察輸出
+# brew "dua-cli"                           # 互動式磁碟用量分析
+# brew "duf"                               # 現代化 df
+# brew "dust"                              # 現代化 du，樹狀顯示用量
+# brew "glances"                           # 系統監控（已有 btop）
+# brew "gping"                             # 視覺化 ping
 
-# ============================================================
-# 🧹 Disk / Storage / Cleanup
-# ============================================================
-# brew "duf"                # 現代化 df，磁碟用量樹狀顯示
-# brew "dust"               # 現代化 du，磁碟用量樹狀顯示
-# brew "dua-cli"            # 現代化磁碟分析 
+# Git
+brew "gh"                                  # GitHub CLI
+brew "git-delta"                           # 改善 git diff 輸出
+brew "lazygit"                             # 終端 Git UI
+brew "pre-commit"                          # pre-commit hook 管理
+# brew "gitui"                             # 終端 Git UI（已有 lazygit）
 
-# ============================================================
-# 📚 Documentation / Cheatsheet
-# ============================================================
-brew "tealdeer"             # tldr 加強版（快取、自動更新）
-brew "glow"                 # 終端內顯示 Markdown
+# 程式語言
+brew "oven-sh/bun/bun"                     # JavaScript runtime 與套件管理
+brew "fnm"                                 # Node.js 版本管理
+brew "go"                                  # Golang
+brew "goreleaser"                          # Go 專案打包與發佈
+brew "mise"                                # 統一管理 runtime（Node、Python、Go 等）
+brew "pipx"                                # 安裝/隔離 Python CLI 工具
+brew "uv"                                  # Python 套件管理（pip 替代方案）
+# brew "asdf"                              # runtime 版本管理（已有 mise）
 
-# ============================================================
-# 👀 Monitoring / Misc Utilities
-# ============================================================
-brew "btop"                 # 系統資源監控，比 glances 快
-# brew "glances"            # 系統監控 (可替換為 btop)
-brew "watch"                # 重複執行命令觀察輸出
+# API / 資料 / 測試
+brew "asyncapi"                            # AsyncAPI 規格驗證與產生工具
+brew "bufbuild/buf/buf"                    # Protocol Buffer 工具
+brew "grpcurl"                             # gRPC CLI 測試工具
+brew "k6"                                  # 負載測試
+brew "mongosh"                             # MongoDB CLI
+brew "oha"                                 # HTTP 快速壓測，即時 TUI（hey 替代品）
+brew "protobuf"                            # Protocol Buffer 編譯器
+# brew "ariga/tap/atlas"                   # 資料庫 schema 管理工具
+# brew "hey"                               # HTTP 壓測（已有 oha）
+# brew "vegeta"                            # 固定速率 HTTP 壓測（已有 k6）
+# brew "wrk"                               # 高性能 HTTP 壓測
 
-# ============================================================
-# 🧠 Programming languages / Toolchains
-# ============================================================
-brew "oven-sh/bun/bun"     # bun 工具包管理
-brew "fnm"                 # Node.js 版本管理
-brew "go"                  # Golang
-brew "goreleaser"          # Go 專案打包與發佈
-brew "pipx"                # 安裝/隔離 Python CLI 工具
-brew "uv"                  # Python 套件管理（pip 替代方案）
-# brew "asdf"
-brew "mise"                # 統一管理 runtime（pyenv, fnm, go 等）
-# brew "ariga/tap/atlas"   # 資料庫 schema 管理工具
+# 容器 / Kubernetes
+brew "argocd"                              # GitOps 工具
+brew "cilium-cli"                          # Cilium（K8s 網路）管理工具
+brew "dive"                                # Docker 映像檔分析
+brew "hadolint"                            # Dockerfile 靜態分析
+brew "helm"                                # K8s 套件管理
+brew "k9s"                                 # K8s 終端介面
+brew "kind"                                # 本地 Kubernetes（Docker 容器）
+brew "kubectl"                             # Kubernetes CLI
+brew "kubectx"                             # 快速切換 context / namespace
+brew "kubefwd"                             # 批次 port-forward K8s services
+brew "kubespy"                             # 即時觀察 K8s 資源變化
+brew "kustomize"                           # Kubernetes YAML 組合
+brew "lazydocker"                          # 終端 Docker UI
+brew "minikube"                            # 本地 Kubernetes
+brew "skaffold"                            # K8s 開發與部署自動化
+brew "stern"                               # 多 Pod log 即時查看
+brew "trivy"                               # 映像檔、檔案系統、Git repo 漏洞掃描
+# brew "colima"                            # 本地容器執行環境（已有 OrbStack）
 
-# ============================================================
-# 💻 Terminal / Shell
-# ============================================================
-brew "jandedobbeleer/oh-my-posh/oh-my-posh"
-# brew "zellij"
-brew "tmux"                # 多窗格終端
-brew "tmux-mem-cpu-load"   # 顯示系統負載的 tmux 插件
-brew "neovim"              # 現代化 Vim
-# brew "starship"            # 現代化 prompt
-brew "thefuck"             # 自動修正上一個錯誤指令
-
-# ============================================================
-# 🧪 Testing / Benchmark
-# ============================================================
-brew "k6"                  # 負載測試
-brew "oha"                 # HTTP 快速壓測，即時 TUI（hey 替代品）
-# brew "hey"                 # HTTP 壓測工具
-# brew "vegeta"              # HTTP 壓測 / 負載測試
-# brew "wrk"                 # 高性能 HTTP 壓測工具
-
-# ============================================================
-# 🐳 Docker / Container / Podman
-# ============================================================
-brew "lazydocker"           # Docker CLI 增強工具
-brew "dive"                 # Docker 映像檔分析工具
-brew "hadolint"             # Dockerfile 靜態分析工具
-brew "trivy"                # Docker 映像檔漏洞掃描工具
-
-# ============================================================
-# ☸️ Kubernetes / Deployment / DevOps
-# ============================================================
-brew "k9s"                 # k8s CLI 介面
-brew "kubectl"             # Kubernetes CLI
-brew "kubectx"             # 快速切換 context / namespace
-brew "kubespy"             # 監控 K8s 資源事件
-brew "kubefwd"             # 批次 port-forward K8s services
-brew "cilium-cli"          # Cilium (K8s 網路) 管理工具
-brew "kustomize"           # Kubernetes YAML 組合
-brew "helm"                # K8s 套件管理
-brew "kind"                # 本地 Kubernetes（Docker 容器）
-brew "minikube"            # 本地 Kubernetes
-brew "skaffold"            # CI/CD 自動化部署
-brew "stern"               # 多 Pod log 即時查看
-# brew "colima"            # 可選：本地容器執行環境
-brew "argocd"              # GitOps 工具
-brew "ansible"             # 自動化佈署
-
-# ============================================================
-# ☁️ Cloud / Infrastructure / IaC
-# ============================================================
-## 🧱 HashiCorp stack
+# 雲端 / IaC
+brew "ansible"                             # 自動化佈署
+brew "aws-sam-cli"                         # AWS Serverless 開發
+brew "pulumi/tap/pulumi"                   # 程式化 IaC（TypeScript / Python）
+brew "s5cmd"                               # 高速 S3 CLI
 tap "hashicorp/tap"
-brew "hashicorp/tap/terraform"        
+brew "hashicorp/tap/terraform"             # 宣告式 IaC
 
-tap "terraform-linters/tap"
-cask "terraform-linters/tap/tflint"
-
-## 🌩️ Pulumi / Serverless
-brew "pulumi/tap/pulumi"   # 程式化 IaC（TypeScript / Python）
-
-## AWS CLI / Serverless
-brew "aws-sam-cli"         # AWS Serverless 開發
-brew "s5cmd"               # 高速 S3 CLI，比 awscli 快 10 倍
-
-# ============================================================
-# ☁️ Databases / Data exchange
-# ============================================================
-brew "protobuf"            # Protocol Buffer 編譯器
-brew "bufbuild/buf/buf"    # Protocol Buffer 工具
-brew "grpcurl"             # gRPC CLI 測試工具
-brew "asyncapi"            # AsyncAPI 規格驗證與產生工具
-brew "mongosh"             # MongoDB CLI
-
-# ============================================================
-# 🧩 Git / SCM / Hooks
-# ============================================================
-brew "gh"                  # GitHub CLI
-brew "git-delta"           # 改善 git diff 輸出
-brew "lazygit"             # 終端 Git UI
-# brew "gitui"
-brew "pre-commit"          # pre-commit hook 管理
-
-# ============================================================
-# LLM / AI Tools
-# ============================================================
-brew "llmfit"              # LLM CLI 工具，支援多種模型（GPT-4, Claude, Gemini...）
-
-brew "agent-browser"
+# AI
+brew "agent-browser"                       # 給 AI agent 用的瀏覽器自動化 CLI
+brew "herdr"                               # 在終端內管理多個 AI agent
+brew "llmfit"                              # 找出這台電腦跑得動的 LLM 模型
