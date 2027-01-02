@@ -66,7 +66,7 @@ zstyle ':completion:*:cd:*' ignore-parents parent pwd # cd 時忽略當前目錄
 zstyle ':completion:*:*:kill:*' menu yes select       # kill 命令使用選單
 zstyle ':completion:*:kill:*' force-list always       # 總是顯示程序列表
 
-zstyle :omz:plugins:ssh-agent identities id_ed25519_github_personal id_rsa_github_vivotek id_rsa_gitlab_benny
+zstyle :omz:plugins:ssh-agent identities id_ed25519_github_personal id_ed25519_github_vivotek id_rsa_gitlab_benny
 zstyle :omz:plugins:ssh-agent lifetime 24h
 
 # If you come from bash you might have to change your $PATH.
