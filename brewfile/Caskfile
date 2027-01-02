@@ -9,9 +9,9 @@ cask "google-chrome"
 # Development
 cask "apidog"
 cask "datagrip"
-cask "postman"
 cask "visual-studio-code"
-cask "vagrant"
+tap "hashicorp/tap"
+cask "hashicorp/tap/hashicorp-vagrant"
 
 # Terminals
 cask "ghostty"

@@ -22,12 +22,12 @@ brew "ctags"                # 產生程式碼索引標籤
 # ============================================================
 # brew "atuin"              # 可搜尋、同步 shell history
 # brew "lsd"                # 現代化 ls，支援 icon、git 狀態
-brew "procs"                # 現代化 ps
 # brew "gping"              # 視覺化 ping
 brew "fd"                   # find 的現代化替代
 brew "yazi"                 # 終端內顯示圖片
 # brew "autojump"           # 目錄跳轉
 brew "zoxide"               # 智慧目錄跳轉
+brew "chezmoi"              # dotfiles 管理
 
 # ============================================================
 # 🧹 Disk / Storage / Cleanup
@@ -46,8 +46,6 @@ brew "glow"                 # 終端內顯示 Markdown
 # 👀 Monitoring / Misc Utilities
 # ============================================================
 brew "btop"                 # 系統資源監控，比 glances 快
-# brew "bpytop"             # 系統資源監控，比 glances 快
-# brwe "ctop"               # 系統資源監控，比 glances 快
 # brew "glances"            # 系統監控 (可替換為 btop)
 brew "watch"                # 重複執行命令觀察輸出
 
@@ -57,6 +55,7 @@ brew "watch"                # 重複執行命令觀察輸出
 brew "oven-sh/bun/bun"     # bun 工具包管理
 brew "fnm"                 # Node.js 版本管理
 brew "go"                  # Golang
+brew "goreleaser"          # Go 專案打包與發佈
 brew "pipx"                # 安裝/隔離 Python CLI 工具
 brew "uv"                  # Python 套件管理（pip 替代方案）
 # brew "asdf"
@@ -78,10 +77,10 @@ brew "thefuck"             # 自動修正上一個錯誤指令
 # 🧪 Testing / Benchmark
 # ============================================================
 brew "k6"                  # 負載測試
+brew "oha"                 # HTTP 快速壓測，即時 TUI（hey 替代品）
 # brew "hey"                 # HTTP 壓測工具
 # brew "vegeta"              # HTTP 壓測 / 負載測試
 # brew "wrk"                 # 高性能 HTTP 壓測工具
-brew "websocat"            # WebSocket CLI 工具
 
 # ============================================================
 # 🐳 Docker / Container / Podman
@@ -98,8 +97,9 @@ brew "k9s"                 # k8s CLI 介面
 brew "kubectl"             # Kubernetes CLI
 brew "kubectx"             # 快速切換 context / namespace
 brew "kubespy"             # 監控 K8s 資源事件
+brew "kubefwd"             # 批次 port-forward K8s services
+brew "cilium-cli"          # Cilium (K8s 網路) 管理工具
 brew "kustomize"           # Kubernetes YAML 組合
-brew "k8sgpt"              # K8s AI Debug 工具
 brew "helm"                # K8s 套件管理
 brew "kind"                # 本地 Kubernetes（Docker 容器）
 brew "minikube"            # 本地 Kubernetes
@@ -132,6 +132,7 @@ brew "s5cmd"               # 高速 S3 CLI，比 awscli 快 10 倍
 brew "protobuf"            # Protocol Buffer 編譯器
 brew "bufbuild/buf/buf"    # Protocol Buffer 工具
 brew "grpcurl"             # gRPC CLI 測試工具
+brew "asyncapi"            # AsyncAPI 規格驗證與產生工具
 brew "mongosh"             # MongoDB CLI
 
 # ============================================================
@@ -146,7 +147,6 @@ brew "pre-commit"          # pre-commit hook 管理
 # ============================================================
 # LLM / AI Tools
 # ============================================================
-tap "AlexsJones/llmfit"
 brew "llmfit"              # LLM CLI 工具，支援多種模型（GPT-4, Claude, Gemini...）
 
 brew "agent-browser"
